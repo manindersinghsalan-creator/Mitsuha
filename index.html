@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171719" />
+  <title>Ember — community chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="server-rail" aria-label="Servers">
+      <button class="server-logo active" aria-label="Ember home"><span class="ember-mark">✦</span></button>
+      <div class="rail-divider"></div>
+      <button class="server-icon selected" aria-label="The Ember Lounge" title="The Ember Lounge"><span>EL</span><i></i></button>
+      <button class="server-icon server-purple" aria-label="Design Club" title="Design Club">◈</button>
+      <button class="server-icon server-gold" aria-label="Late Night Radio" title="Late Night Radio">♫</button>
+      <button class="server-icon server-blue" aria-label="Indie Makers" title="Indie Makers">✳</button>
+      <button class="add-server" aria-label="Add a server">+</button>
+      <div class="rail-spacer"></div>
+      <button class="rail-utility" aria-label="Inbox">▤<b></b></button>
+      <button class="rail-utility help-icon" aria-label="Help">?</button>
+    </nav>
+
+    <aside class="channel-sidebar" aria-label="Channel navigation">
+      <button class="workspace-heading" id="workspaceMenu">
+        <span><small>WELCOME TO</small><strong>The Ember Lounge</strong></span><span class="chevron">⌄</span>
+      </button>
+      <div class="sidebar-scroll">
+        <div class="quick-links">
+          <button class="quick-link"><span class="quick-icon">◉</span> Browse channels</button>
+          <button class="quick-link"><span class="quick-icon">✉</span> Direct messages <span class="tiny-plus">+</span></button>
+          <button class="quick-link campfire-link" data-open-campfire><span class="quick-icon campfire-flame">✦</span> Campfire rewards <span class="campfire-dot"></span></button>
+        </div>
+        <section class="channel-group">
+          <button class="group-heading"><span class="tiny-chevron">⌄</span> THE LOUNGE <span class="group-plus">+</span></button>
+          <button class="channel active" data-channel="general"><span class="hash">#</span><span>general</span><span class="channel-unread"></span></button>
+          <button class="channel" data-channel="introductions"><span class="hash">#</span><span>introductions</span></button>
+          <button class="channel" data-channel="show-and-tell"><span class="hash">#</span><span>show-and-tell</span><span class="channel-count">3</span></button>
+          <button class="channel" data-channel="daily-prompt"><span class="hash">#</span><span>daily-prompt</span></button>
+        </section>
+        <section class="channel-group">
+          <button class="group-heading"><span class="tiny-chevron">⌄</span> VOICE HANGOUTS <span class="group-plus">+</span></button>
+          <button class="channel voice-channel"><span class="voice-icon">⌁</span><span>fireside</span></button>
+          <button class="channel voice-channel"><span class="voice-icon">⌁</span><span>the listening room</span></button>
+        </section>
+        <section class="channel-group dm-group">
+          <button class="group-heading"><span class="tiny-chevron">⌄</span> DIRECT MESSAGES <span class="group-plus">+</span></button>
+          <button class="dm-item"><span class="avatar avatar-sm ava-lilac">M<span class="status online"></span></span><span>Maya Chen</span></button>
+          <button class="dm-item"><span class="avatar avatar-sm ava-green">J<span class="status idle"></span></span><span>Jules Park</span></button>
+          <button class="dm-item"><span class="avatar avatar-sm ava-blue">A<span class="status online"></span></span><span>Alex Rivera</span><span class="dm-unread"></span></button>
+          <button class="dm-item"><span class="avatar avatar-sm ava-peach">S<span class="status offline"></span></span><span>Sam Taylor</span></button>
+        </section>
+      </div>
+      <div class="user-panel">
+        <div class="avatar ava-red">Y<span class="status online"></span></div>
+        <div class="user-copy"><strong>You</strong><span>ember online</span></div>
+        <button class="user-action" aria-label="Mute microphone">♩</button>
+        <button class="user-action settings" aria-label="User settings">⚙</button>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open channels">☰</button>
+        <div class="channel-title"><span class="title-hash">#</span><strong id="currentChannel">general</strong><span class="header-separator"></span><span class="channel-topic">A little corner of the internet to call home.</span></div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Threads" title="Threads">▤</button>
+          <button class="icon-button" aria-label="Notifications" title="Notifications">♧</button>
+          <button class="icon-button" aria-label="Pinned messages" title="Pinned messages">⌖</button>
+          <button class="icon-button members-toggle" id="membersToggle" aria-label="Toggle member list" title="Toggle member list">♙</button>
+          <label class="search-box"><input id="searchInput" type="search" placeholder="Search" /><span>⌕</span></label>
+          <button class="icon-button inbox-button" aria-label="Inbox">▣</button>
+          <button class="icon-button help-button" aria-label="Help">?</button>
+          <button class="icon-button settings-shortcut" id="settingsShortcut" aria-label="Open settings" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="message-area" id="messageArea" aria-label="Chat messages">
+        <div class="welcome-block">
+          <div class="welcome-symbol">✦</div>
+          <h1>Welcome to <span>#general</span></h1>
+          <p>This is the beginning of <strong>#general</strong>. Say hello, share a thought, or just settle in.</p>
+          <div class="welcome-meta"><span class="mini-lock">◈</span> A cozy space for the whole community <span class="welcome-dot"></span> Created Jun 12, 2024</div>
+        </div>
+        <div class="date-divider"><span>DECEMBER 17, 2026</span></div>
+        <article class="message" data-searchable="maya chen Good morning, everyone! ☀️ I brought coffee and a question: what tiny thing made your week better so far?">
+          <div class="avatar ava-lilac">M</div>
+          <div class="message-body"><div class="message-heading"><strong>Maya Chen</strong><span class="role-badge">COMMUNITY</span><time>9:14 AM</time></div><p>Good morning, everyone! ☀️ I brought coffee and a question: what tiny thing made your week better so far?</p><div class="reactions"><button class="reaction">☕ <span>4</span></button><button class="reaction">🌞 <span>2</span></button><button class="add-reaction" aria-label="Add reaction">☺ +</button></div></div>
+        </article>
+        <article class="message" data-searchable="jules park Finally got my balcony herbs to survive more than two weeks. Basil is thriving. I am basically a farmer now.">
+          <div class="avatar ava-green">J</div>
+          <div class="message-body"><div class="message-heading"><strong>Jules Park</strong><time>9:18 AM</time></div><p>Finally got my balcony herbs to survive more than two weeks. Basil is thriving. I am basically a farmer now. <span class="inline-emoji">🌱</span></p><div class="reactions"><button class="reaction">👏 <span>3</span></button><button class="reaction">🌿 <span>2</span></button><button class="add-reaction" aria-label="Add reaction">☺ +</button></div></div>
+        </article>
+        <article class="message" data-searchable="alex rivera That absolutely counts. I made a playlist for the rainy commute this morning, and the whole train ride felt like a movie scene.">
+          <div class="avatar ava-blue">A</div>
+          <div class="message-body"><div class="message-heading"><strong>Alex Rivera</strong><time>9:21 AM</time></div><p>That absolutely counts. I made a playlist for the rainy commute this morning, and the whole train ride felt like a movie scene.</p><div class="reactions"><button class="reaction">🎧 <span>5</span></button><button class="add-reaction" aria-label="Add reaction">☺ +</button></div></div>
+        </article>
+        <article class="message" data-searchable="you This morning's first cup of tea in total silence. Ten minutes, no notifications. Highly recommend the soft reset.">
+          <div class="avatar ava-red">Y</div>
+          <div class="message-body"><div class="message-heading"><strong>You</strong><span class="role-badge role-you">YOU</span><time>9:27 AM</time></div><p>This morning's first cup of tea in total silence. Ten minutes, no notifications. Highly recommend the soft reset. <span class="inline-emoji">🍵</span></p><div class="reactions"><button class="reaction">❤️ <span>2</span></button><button class="add-reaction" aria-label="Add reaction">☺ +</button></div></div>
+        </article>
+        <article class="message" data-searchable="maya chen The soft reset! I'm stealing that phrase. Adding it to the list of gentle reminders. ">
+          <div class="avatar ava-lilac">M</div>
+          <div class="message-body"><div class="message-heading"><strong>Maya Chen</strong><span class="role-badge">COMMUNITY</span><time>9:31 AM</time></div><p>The soft reset! I'm stealing that phrase. Adding it to the list of gentle reminders. <span class="inline-emoji">💛</span></p></div>
+        </article>
+        <div class="search-empty" id="searchEmpty">No messages match that search.</div>
+      </section>
+
+      <form class="composer-wrap" id="messageForm">
+        <button type="button" class="composer-add" aria-label="Add attachment">+</button>
+        <input id="messageInput" autocomplete="off" placeholder="Message #general" aria-label="Write a message" />
+        <div class="composer-tools"><button type="button" aria-label="Gift">♢</button><button type="button" aria-label="GIF">GIF</button><button type="button" aria-label="Add sticker">▧</button><button type="button" aria-label="Add emoji">☺</button></div>
+        <button class="send-button" aria-label="Send message" type="submit">↑</button>
+      </form>
+      <div class="composer-hint">You're in a good place. <span>Be kind to each other.</span></div>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" data-mobile-nav="chat"><span>⌂</span>Chat</button>
+      <button class="mobile-nav-item" data-mobile-nav="rewards"><span>✦</span>Rewards</button>
+      <button class="mobile-nav-item" data-mobile-nav="settings"><span>⚙</span>Settings</button>
+    </nav>
+
+    <aside class="member-sidebar" id="memberSidebar">
+      <div class="member-heading">MEMBERS <span>24</span></div>
+      <div class="member-section"><div class="member-section-title"><span class="presence-dot green"></span> ONLINE — 6</div>
+        <div class="member-item"><span class="avatar ava-lilac">M<span class="status online"></span></span><span><strong>Maya Chen</strong><small>making things softer</small></span><span class="member-crown">✦</span></div>
+        <div class="member-item"><span class="avatar ava-green">J<span class="status idle"></span></span><span><strong>Jules Park</strong><small>plant parent</small></span></div>
+        <div class="member-item"><span class="avatar ava-blue">A<span class="status online"></span></span><span><strong>Alex Rivera</strong><small>on the move</small></span></div>
+        <div class="member-item"><span class="avatar ava-peach">S<span class="status online"></span></span><span><strong>Sam Taylor</strong><small>just vibing</small></span></div>
+        <div class="member-item"><span class="avatar ava-yellow">R<span class="status online"></span></span><span><strong>Riley Morgan</strong><small>🎨 creating</small></span></div>
+        <div class="member-item"><span class="avatar ava-red">Y<span class="status online"></span></span><span><strong>You</strong><small>ember online</small></span></div>
+      </div>
+      <div class="member-section offline-members"><div class="member-section-title"><span class="presence-dot gray"></span> OFFLINE — 18</div>
+        <div class="member-item muted"><span class="avatar ava-teal">K<span class="status offline"></span></span><span><strong>Kit Nakamura</strong><small>offline</small></span></div>
+        <div class="member-item muted"><span class="avatar ava-pink">N<span class="status offline"></span></span><span><strong>Noah Williams</strong><small>offline</small></span></div>
+        <div class="member-item muted"><span class="avatar ava-violet">E<span class="status offline"></span></span><span><strong>Em Ellis</strong><small>offline</small></span></div>
+        <div class="member-item muted"><span class="avatar ava-orange">T<span class="status offline"></span></span><span><strong>Taylor Kim</strong><small>offline</small></span></div>
+        <button class="show-more">Show all 18 <span>⌄</span></button>
+      </div>
+      <div class="invite-card"><div class="invite-icon">✦</div><strong>Make this place yours</strong><p>Good conversations are better with friends.</p><button id="inviteButton">Invite people</button></div>
+    </aside>
+  </div>
+
+  <section class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+    <div class="settings-window" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <aside class="settings-nav">
+        <div class="settings-brand"><span>✦</span><div><small>EMBER LOUNGE</small><strong>User settings</strong></div><button id="settingsClose" class="settings-close" aria-label="Close settings">×</button></div>
+        <div class="settings-nav-label">MY ACCOUNT</div>
+        <button class="settings-tab selected" data-settings-tab="My account"><span>◉</span> My account</button>
+        <button class="settings-tab" data-settings-tab="Profiles"><span>▣</span> Profiles</button>
+        <div class="settings-nav-label appearance-label">APP SETTINGS</div>
+        <button class="settings-tab" data-settings-tab="Appearance"><span>◐</span> Appearance</button>
+        <button class="settings-tab" data-settings-tab="Notifications"><span>♧</span> Notifications</button>
+        <button class="settings-tab" data-settings-tab="Accessibility"><span>◌</span> Accessibility</button>
+        <button class="logout-button">↪ <span>Log out</span></button>
+      </aside>
+      <div class="settings-content">
+        <div class="settings-mobile-heading"><button id="settingsBack" aria-label="Back to chat">‹</button><span>SETTINGS</span></div>
+        <div class="settings-content-head"><div><span class="eyebrow">YOUR SPACE</span><h2 id="settingsTitle">My account</h2><p>Manage your profile and personal preferences.</p></div><button class="settings-close desktop-close" aria-label="Close settings">×</button></div>
+        <div class="settings-card account-card">
+          <div class="profile-banner"></div>
+          <div class="account-avatar avatar ava-red">Y<span class="status online"></span></div>
+          <div class="account-card-copy"><strong>You <span class="role-badge role-you">YOU</span></strong><small>@embermember</small></div>
+          <button class="edit-profile">Edit profile</button>
+          <div class="account-details"><div><small>DISPLAY NAME</small><strong>You</strong></div><div><small>EMAIL</small><strong>hello@example.com</strong></div></div>
+        </div>
+        <div class="settings-section-head"><div><h3>Personalize your experience</h3><p>Make Ember feel a little more like you.</p></div></div>
+        <div class="settings-card preference-card">
+          <div class="preference-row"><span class="preference-icon">◐</span><span class="preference-copy"><strong>Color theme</strong><small>Choose your accent color</small></span><div class="theme-swatches"><button class="theme-swatch red-swatch selected" data-theme="#f04452" aria-label="Red theme"></button><button class="theme-swatch plum-swatch" data-theme="#b76ce0" aria-label="Plum theme"></button><button class="theme-swatch teal-swatch" data-theme="#38bfa2" aria-label="Teal theme"></button></div></div>
+          <div class="preference-row"><span class="preference-icon">▤</span><span class="preference-copy"><strong>Compact messages</strong><small>Use a denser chat layout</small></span><button class="toggle-switch" aria-label="Toggle compact messages" role="switch" aria-checked="false"></button></div>
+          <div class="preference-row"><span class="preference-icon">♧</span><span class="preference-copy"><strong>Desktop notifications</strong><small>Get notified about new messages</small></span><button class="toggle-switch on" aria-label="Toggle notifications" role="switch" aria-checked="true"></button></div>
+        </div>
+        <div class="settings-footer"><span>EMBER LOUNGE</span><span>Made for good company <b>✦</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="campfire-overlay" id="campfireOverlay" aria-hidden="true">
+    <div class="campfire-panel" role="dialog" aria-modal="true" aria-labelledby="campfireTitle">
+      <header class="campfire-header"><div class="campfire-brand"><span class="campfire-mark">✦</span><span><small>COMMUNITY PROGRAM</small><strong id="campfireTitle">The Campfire</strong></span></div><div class="campfire-header-actions"><span class="season-pill">SEASON 01 · WARMTH</span><button id="campfireClose" aria-label="Close Campfire">×</button></div></header>
+      <div class="campfire-scroll">
+        <section class="campfire-hero"><div class="campfire-orbit orbit-one"></div><div class="campfire-orbit orbit-two"></div><div class="campfire-copy"><span class="campfire-kicker">SHOW UP. SPARK SOMETHING.</span><h2>Good things grow<br>around a <em>campfire.</em></h2><p>Pitch in, earn Kindling, and shape the little details of this community together.</p><span class="earn-note">✦ Kindling is earned here — never bought or traded.</span></div><div class="kindling-balance"><small>YOUR KINDLING</small><strong><span>✦</span><b id="kindlingBalance">260</b></strong><small class="balance-caption">ready to kindle something</small></div></section>
+        <section class="season-progress"><div class="progress-copy"><div><span class="eyebrow">YOUR SEASON</span><h3>Hearthkeeper <span>· Level 3</span></h3></div><small><b id="seasonProgressText">260</b> / 400 Kindling</small></div><div class="progress-track"><span id="seasonProgressBar" style="width:65%"></span></div><div class="progress-foot"><span>Next up: <strong>Lantern Keeper</strong></span><span>140 to go</span></div></section>
+        <div class="campfire-columns">
+          <section class="quest-column"><div class="section-title-row"><div><span class="eyebrow">SMALL ACTS, WARMER PLACES</span><h3>This week's sparks</h3></div><span class="reset-note">Refreshes in 3 days</span></div>
+            <article class="quest-card" data-quest="welcome"><span class="quest-icon welcome-icon">♡</span><span class="quest-copy"><strong>Make someone feel welcome</strong><small>Say hi to a new face in the lounge.</small></span><span class="quest-reward">+25 <i>✦</i></span><button class="claim-quest" data-claim="welcome">Claim</button></article>
+            <article class="quest-card" data-quest="share"><span class="quest-icon share-icon">☼</span><span class="quest-copy"><strong>Share a little win</strong><small>Post a bright spot from your week.</small></span><span class="quest-reward">+20 <i>✦</i></span><button class="claim-quest" data-claim="share">Claim</button></article>
+            <article class="quest-card" data-quest="fireside"><span class="quest-icon fireside-icon">♫</span><span class="quest-copy"><strong>Join a fireside session</strong><small>Drop into a voice hangout together.</small></span><span class="quest-reward">+35 <i>✦</i></span><button class="claim-quest" data-claim="fireside">Claim</button></article>
+            <div class="community-meter"><span class="meter-icon">✧</span><div><strong>Our shared glow</strong><small>As a group we are <b>72%</b> of the way to a community movie night.</small><div class="community-track"><span></span></div></div><span class="meter-value">720<span>/1k</span></span></div>
+          </section>
+          <section class="rewards-column"><div class="section-title-row"><div><span class="eyebrow">KINDLING EXCHANGE</span><h3>Little ways to shine</h3></div></div>
+            <article class="perk-card"><div class="perk-art perk-aura">✧</div><div class="perk-info"><strong>Lantern profile glow</strong><small>A warm ring around your avatar · permanent</small><div class="perk-buy-row"><span>120 <i>✦</i></span><button class="redeem-button" data-reward="aura" data-cost="120">Redeem</button></div></div></article>
+            <article class="perk-card"><div class="perk-art perk-frame">▣</div><div class="perk-info"><strong>Cozy nameplate</strong><small>A seasonal label for your profile</small><div class="perk-buy-row"><span>180 <i>✦</i></span><button class="redeem-button" data-reward="nameplate" data-cost="180">Redeem</button></div></div></article>
+            <div class="vote-card"><span>✳</span><div><strong>Choose next week's prompt</strong><small>Community vote · free to join</small></div><button class="vote-button">Vote</button></div>
+          </section>
+        </div>
+        <footer class="campfire-footer"><span>✦ A community-first program</span><span>No payments · no trading · just good company</span></footer>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.mitsuha.ember",
+  "appName": "Mitsuha",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
