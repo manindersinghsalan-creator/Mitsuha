@@ -18,6 +18,7 @@
         <div class="brand-label"><span>NOW PLAYING</span><strong>Alex Music</strong></div>
       </div>
       <div class="header-actions">
+        <button class="round-action spotify-action" id="spotifyConnect" aria-label="Connect Spotify" title="Connect Spotify"><span class="spotify-mark">●</span></button>
         <button class="round-action" id="searchOpen" aria-label="Search music" title="Search"><span class="search-glyph"></span></button>
         <button class="round-action headphones-action" id="deviceButton" aria-label="Audio devices" title="Audio devices"><span class="headphones-glyph" aria-hidden="true"></span></button>
       </div>
@@ -126,6 +127,21 @@
   <section class="search-sheet" id="searchSheet" aria-hidden="true">
     <div class="sheet-header"><button class="sheet-back" id="searchClose" aria-label="Close search">‹</button><label><span>⌕</span><input type="search" id="searchInput" placeholder="Songs, artists, moods" /></label></div>
     <div class="search-results" id="searchResults"><p>Try a song, artist, or a feeling.</p></div>
+  </section>
+  <section class="spotify-setup-overlay" id="spotifySetup" aria-hidden="true">
+    <div class="spotify-setup-card" role="dialog" aria-modal="true" aria-labelledby="spotifySetupTitle">
+      <button class="setup-close" id="spotifySetupClose" aria-label="Close Spotify setup">×</button>
+      <span class="setup-kicker">ALEX MUSIC · CATALOG CONNECT</span>
+      <h2 id="spotifySetupTitle">Bring Spotify along.</h2>
+      <p>Connect your Spotify account to search its catalog. Spotify streams stay on Spotify; tracks are never copied into this app.</p>
+      <label class="client-id-label" for="spotifyClientId">Spotify Client ID</label>
+      <input id="spotifyClientId" class="client-id-input" type="text" autocomplete="off" placeholder="Paste your Client ID" />
+      <div class="redirect-help"><span>Register this exact redirect URI in your Spotify app:</span><code id="redirectUri"></code><button id="copyRedirect" type="button">Copy</button></div>
+      <a class="developer-link" href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Create a Spotify developer app ↗</a>
+      <button class="connect-spotify-button" id="saveAndConnect">Save ID &amp; connect Spotify</button>
+      <button class="disconnect-spotify-button" id="disconnectSpotify" hidden>Disconnect Spotify</button>
+      <p class="setup-footnote" id="spotifySetupStatus">Uses Spotify OAuth PKCE. Your client ID and token stay in this browser.</p>
+    </div>
   </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
