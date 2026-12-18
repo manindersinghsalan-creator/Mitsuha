@@ -18,6 +18,7 @@
         <div class="brand-label"><span>NOW PLAYING</span><strong>Alex Music</strong></div>
       </div>
       <div class="header-actions">
+        <button class="round-action discord-rpc-action" id="discordRpc" aria-label="Discord Rich Presence" title="Discord Rich Presence"><span aria-hidden="true">D</span></button>
         <button class="round-action spotify-action" id="spotifyConnect" aria-label="Connect Spotify" title="Connect Spotify"><span class="spotify-mark">●</span></button>
         <button class="round-action" id="searchOpen" aria-label="Search music" title="Search"><span class="search-glyph"></span></button>
         <button class="round-action headphones-action" id="deviceButton" aria-label="Audio devices" title="Audio devices"><span class="headphones-glyph" aria-hidden="true"></span></button>
@@ -141,6 +142,21 @@
       <button class="connect-spotify-button" id="saveAndConnect">Save ID &amp; connect Spotify</button>
       <button class="disconnect-spotify-button" id="disconnectSpotify" hidden>Disconnect Spotify</button>
       <p class="setup-footnote" id="spotifySetupStatus">Uses Spotify OAuth PKCE. Your client ID and token stay in this browser.</p>
+    </div>
+  </section>
+  <section class="spotify-setup-overlay" id="androidDiscordSetup" aria-hidden="true">
+    <div class="spotify-setup-card" role="dialog" aria-modal="true" aria-labelledby="androidDiscordTitle">
+      <button class="setup-close" id="androidDiscordClose" aria-label="Close Discord setup">×</button>
+      <span class="setup-kicker">ALEX MUSIC · ANDROID BRIDGE</span>
+      <h2 id="androidDiscordTitle">Discord bot presence.</h2>
+      <p>Android cannot set your personal Discord RPC. This bridge shows the current Alex Music track as a bot’s “Listening to” status instead.</p>
+      <label class="client-id-label" for="discordBridgeUrl">Bridge HTTPS URL</label>
+      <input id="discordBridgeUrl" class="client-id-input" type="url" inputmode="url" autocomplete="url" placeholder="https://your-server.example" />
+      <label class="client-id-label" for="discordBridgeKey">Bridge access key</label>
+      <input id="discordBridgeKey" class="client-id-input" type="password" autocomplete="off" placeholder="Paste your bridge key" />
+      <button class="connect-spotify-button" id="saveDiscordBridge">Save &amp; test connection</button>
+      <button class="disconnect-spotify-button" id="toggleDiscordBridge" hidden>Enable bot presence</button>
+      <p class="setup-footnote" id="discordBridgeStatus">Requires a Discord bot and a running bridge server. Never put the bot token in the app.</p>
     </div>
   </section>
   <div class="toast" id="toast" role="status"></div>

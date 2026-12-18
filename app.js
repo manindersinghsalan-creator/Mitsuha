@@ -9,6 +9,8 @@ let playing = true;
 let elapsed = 48;
 let liked = new Set();
 let activeSpotifyTrack = null;
+const isNativeAndroid = Boolean(window.Capacitor && window.Capacitor.isNativePlatform?.());
+let discordPresenceEnabled = localStorage.getItem('alex-discord-presence-enabled') === 'true';
 let spotifyHomeTracks = [];
 const spotifyTracksById = new Map();
 const spotifySavedIds = new Set();
@@ -20,14 +22,64 @@ const progressFill = document.getElementById('progressFill');
 const toast = document.getElementById('toast');
 let toastTimer;
 
-// Hide the mock status inset inside the native wrapper; Android draws its real system status bar.
-if (window.Capacitor && window.Capacitor.isNativePlatform?.()) document.body.classList.add('native-android');
+// Android draws its real system status bar; the Discord button opens the Android bot bridge setup there.
+if (isNativeAndroid) document.body.classList.add('native-android');
 
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+}
+function updateDiscordButton() {
+  const button = document.getElementById('discordRpc');
+  button.classList.toggle('enabled', discordPresenceEnabled);
+  button.title = discordPresenceEnabled ? 'Discord Rich Presence on · click to turn off' : 'Discord Rich Presence';
+  button.setAttribute('aria-label', button.title);
+}
+function currentTrackForDiscord() {
+  if (activeSpotifyTrack) return { title: activeSpotifyTrack.name, artist: activeSpotifyTrack.artists.map(item => item.name).join(', ') };
+  const song = songs[currentIndex] || songs[0];
+  return { title: song.title, artist: song.artist };
+}
+function mobileBridgeConfig() {
+  return {
+    baseUrl: localStorage.getItem('alex-discord-bridge-url') || '',
+    key: localStorage.getItem('alex-discord-bridge-key') || ''
+  };
+}
+async function mobileBridgeRequest(path, body, config = mobileBridgeConfig()) {
+  if (!config.baseUrl || !config.key) throw new Error('Set the Discord bridge URL and access key first.');
+  const response = await fetch(`${config.baseUrl.replace(/\/$/, '')}${path}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), Authorization: `Bearer ${config.key}` },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || `Discord bridge returned ${response.status}.`);
+  return result;
+}
+async function syncDiscordPresence() {
+  if (!discordPresenceEnabled) return;
+  const track = currentTrackForDiscord();
+  try {
+    if (isNativeAndroid) {
+      await mobileBridgeRequest('/api/presence', { enabled: true, ...track, playing });
+      return;
+    }
+    const response = await fetch('/api/rpc/presence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: true, ...track, playing })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Discord RPC companion is unavailable.');
+  } catch (error) {
+    discordPresenceEnabled = false;
+    localStorage.removeItem('alex-discord-presence-enabled');
+    updateDiscordButton();
+    showToast(error.message || 'Discord presence bridge is unavailable.');
+  }
 }
 function setPlaying(next) {
   playing = next;
@@ -36,6 +88,7 @@ function setPlaying(next) {
   document.getElementById('featuredPlay').innerHTML = playing ? '<span class="pause-bars"><i></i><i></i></span>' : '<span class="play-triangle"></span>';
   document.getElementById('featuredPlay').setAttribute('aria-label', playing ? 'Pause Daily mix' : 'Play Daily mix');
   document.getElementById('miniPlayer').classList.toggle('paused', !playing);
+  syncDiscordPresence();
 }
 function updateSong(index, start = true) {
   activeSpotifyTrack = null;
@@ -490,5 +543,106 @@ async function finishSpotifyCallback() {
     openSpotifySetup(); spotifySetupStatus.textContent = error.message;
   }
 }
+function openAndroidDiscordSetup() {
+  const config = mobileBridgeConfig();
+  document.getElementById('discordBridgeUrl').value = config.baseUrl;
+  document.getElementById('discordBridgeKey').value = config.key;
+  document.getElementById('toggleDiscordBridge').hidden = !config.baseUrl || !config.key;
+  document.getElementById('toggleDiscordBridge').textContent = discordPresenceEnabled ? 'Turn bot presence off' : 'Enable bot presence';
+  document.getElementById('discordBridgeStatus').textContent = config.baseUrl && config.key
+    ? 'Saved bridge settings on this device. Test the connection before enabling presence.'
+    : 'Enter the HTTPS URL and access key from your Discord bridge setup.';
+  const overlay = document.getElementById('androidDiscordSetup');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+}
+function closeAndroidDiscordSetup() {
+  const overlay = document.getElementById('androidDiscordSetup');
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+}
+async function saveAndTestDiscordBridge() {
+  const status = document.getElementById('discordBridgeStatus');
+  const button = document.getElementById('saveDiscordBridge');
+  button.disabled = true;
+  status.textContent = 'Checking bridge…';
+  try {
+    const parsed = new URL(document.getElementById('discordBridgeUrl').value.trim());
+    if (parsed.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(parsed.hostname)) {
+      throw new Error('Use HTTPS for a remote bridge URL.');
+    }
+    if (parsed.pathname !== '/' || parsed.search || parsed.hash) throw new Error('Enter only the server base URL, without a path.');
+    const config = { baseUrl: parsed.origin, key: document.getElementById('discordBridgeKey').value.trim() };
+    if (!config.key) throw new Error('Enter the bridge access key.');
+    const result = await mobileBridgeRequest('/api/status', null, config);
+    if (!result.connected) throw new Error('Discord bot is not connected yet.');
+    localStorage.setItem('alex-discord-bridge-url', config.baseUrl);
+    localStorage.setItem('alex-discord-bridge-key', config.key);
+    discordPresenceEnabled = Boolean(result.enabled);
+    localStorage.setItem('alex-discord-presence-enabled', String(discordPresenceEnabled));
+    updateDiscordButton();
+    document.getElementById('toggleDiscordBridge').hidden = false;
+    document.getElementById('toggleDiscordBridge').textContent = discordPresenceEnabled ? 'Turn bot presence off' : 'Enable bot presence';
+    status.textContent = 'Connected to your Discord bot bridge.';
+    showToast('Discord bot bridge connected');
+  } catch (error) {
+    status.textContent = error.message || 'Could not reach the Discord bridge.';
+  } finally {
+    button.disabled = false;
+  }
+}
+async function toggleAndroidDiscordPresence() {
+  const statusLabel = document.getElementById('discordBridgeStatus');
+  const button = document.getElementById('toggleDiscordBridge');
+  button.disabled = true;
+  try {
+    const status = await mobileBridgeRequest('/api/status');
+    const enabled = !status.enabled;
+    const track = currentTrackForDiscord();
+    const result = await mobileBridgeRequest('/api/presence', { enabled, ...track, playing });
+    discordPresenceEnabled = enabled;
+    localStorage.setItem('alex-discord-presence-enabled', String(enabled));
+    updateDiscordButton();
+    button.textContent = enabled ? 'Turn bot presence off' : 'Enable bot presence';
+    statusLabel.textContent = enabled ? 'Bot presence is enabled. Song and play state will update as you use Alex Music.' : 'Bot presence is off.';
+  } catch (error) {
+    statusLabel.textContent = error.message || 'Could not update bot presence.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
 setSpotifyConnectionState(Boolean(spotifyAccess));
+updateDiscordButton();
+document.getElementById('discordRpc').addEventListener('click', async () => {
+  if (isNativeAndroid) { openAndroidDiscordSetup(); return; }
+  try {
+    const statusResponse = await fetch('/api/rpc/status', { cache: 'no-store' });
+    if (!statusResponse.ok) throw new Error('Start the desktop helper first: npm run discord:rpc');
+    const status = await statusResponse.json();
+    if (!status.connected) { showToast('Open Discord desktop, then try again'); return; }
+    const enabled = !status.enabled;
+    const track = currentTrackForDiscord();
+    const response = await fetch('/api/rpc/presence', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled, ...track, playing })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Discord RPC could not be updated.');
+    discordPresenceEnabled = enabled;
+    localStorage.setItem('alex-discord-presence-enabled', String(enabled));
+    updateDiscordButton();
+    showToast(enabled ? 'Discord Rich Presence is on' : 'Discord Rich Presence is off');
+  } catch (error) {
+    showToast(error.message || 'Start the desktop helper first: npm run discord:rpc');
+  }
+});
+document.getElementById('androidDiscordClose').addEventListener('click', closeAndroidDiscordSetup);
+document.getElementById('androidDiscordSetup').addEventListener('click', event => {
+  if (event.target.id === 'androidDiscordSetup') closeAndroidDiscordSetup();
+});
+document.getElementById('saveDiscordBridge').addEventListener('click', saveAndTestDiscordBridge);
+document.getElementById('toggleDiscordBridge').addEventListener('click', toggleAndroidDiscordPresence);
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAndroidDiscordSetup(); });
 finishSpotifyCallback();

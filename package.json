@@ -5,12 +5,16 @@
   "description": "Mitsuha community chat app",
   "scripts": {
     "web:copy": "node scripts/copy-web.mjs",
+    "discord:rpc": "node desktop/rpc-server.cjs",
+    "discord:bridge": "node discord-bridge/server.cjs",
     "android:sync": "npm run web:copy && cap sync android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.0",
-    "@capacitor/core": "^8.3.0"
+    "@capacitor/core": "^8.3.0",
+    "@xhayper/discord-rpc": "^1.5.1",
+    "discord.js": "^14.28.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.3.0"
