@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b0d" />
+  <title>Alex Music — listen your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="music-app">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-icon"><span>AM</span><i></i></div>
+        <div class="brand-label"><span>NOW PLAYING</span><strong>Alex Music</strong></div>
+      </div>
+      <div class="header-actions">
+        <button class="round-action spotify-action" id="spotifyConnect" aria-label="Connect Spotify" title="Connect Spotify"><span class="spotify-mark">●</span></button>
+        <button class="round-action" id="searchOpen" aria-label="Search music" title="Search"><span class="search-glyph"></span></button>
+        <button class="round-action headphones-action" id="deviceButton" aria-label="Audio devices" title="Audio devices"><span class="headphones-glyph" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <section class="featured-card" aria-label="Featured mix">
+      <img class="featured-image" src="assets/featured-dj.jpg" alt="DJ performing at a concert" />
+      <div class="featured-wash"></div>
+      <div class="featured-content">
+        <span class="eyebrow">FEATURED FOR YOU</span>
+        <h1>Daily mix</h1>
+        <p>Sohne Sapne <span>· Alex's mix</span></p>
+        <div class="featured-controls">
+          <button class="play-featured" id="featuredPlay" aria-label="Play Daily mix"><span class="play-triangle"></span></button>
+          <button class="round-outline like-featured" aria-label="Like Daily mix" id="featuredLike">♡</button>
+          <div class="mix-avatars" aria-hidden="true"><span class="cover cover-amber">A</span><span class="cover cover-sky">N</span><span class="cover cover-plum">M</span></div>
+          <span class="mix-count">+ your favorites</span>
+        </div>
+      </div>
+      <div class="featured-tag"><span class="pulse-dot"></span> MADE FOR YOU</div>
+    </section>
+
+    <section class="shortcut-row" aria-label="Music tools">
+      <button class="shortcut active-shortcut" data-tool="explore"><span class="tool-search search-mini-glyph"></span>Explore</button>
+      <button class="shortcut smart-shortcut" data-tool="smart"><span class="sparkles">✦</span>Smart Mix</button>
+      <button class="shortcut" data-tool="stats"><span class="bars-icon"><i></i><i></i><i></i></span>Stats</button>
+      <button class="shortcut" data-tool="radio"><span class="radio-icon">↻</span>Radio</button>
+    </section>
+
+    <section class="genre-row" aria-label="Browse genres">
+      <button class="genre-chip selected" data-genre="For You">For You</button>
+      <button class="genre-chip" data-genre="Punjabi">Punjabi</button>
+      <button class="genre-chip" data-genre="Chill">Chill</button>
+      <button class="genre-chip" data-genre="Romance">Romance</button>
+      <button class="genre-chip" data-genre="Energy">Energy</button>
+      <button class="genre-chip" data-genre="Focus">Focus</button>
+    </section>
+
+    <section class="content-section jump-section" id="jumpSection">
+      <div class="section-heading"><div><span class="eyebrow">RECENTLY PLAYED</span><h2>Jump back in</h2></div><button class="text-link" data-tool="library">See all <span>›</span></button></div>
+      <div class="track-list" id="trackList">
+        <div class="track-row" role="button" tabindex="0" data-track="0" data-tags="Punjabi Energy">
+          <span class="album-cover cover-amber"><i class="cover-horizon"></i><b>AM</b></span>
+          <span class="track-info"><strong>Midnight Drive</strong><small>Ayaan S. · Noor K.</small></span>
+          <span class="track-duration">3:08</span>
+          <button class="track-heart" aria-label="Like Midnight Drive">♡</button>
+          <span class="more-dots">⋮</span>
+        </div>
+        <div class="track-row" role="button" tabindex="0" data-track="1" data-tags="Punjabi Romance">
+          <span class="album-cover cover-rose"><i class="cover-orbit"></i><b>SAJ</b></span>
+          <span class="track-info"><strong>Sajna</strong><small>Kavi &amp; Noor</small></span>
+          <span class="track-duration">2:56</span>
+          <button class="track-heart" aria-label="Like Sajna">♡</button>
+          <span class="more-dots">⋮</span>
+        </div>
+        <div class="track-row" role="button" tabindex="0" data-track="2" data-tags="Chill Focus">
+          <span class="album-cover cover-moon"><i class="moon-shape"></i><b>AFTER</b></span>
+          <span class="track-info"><strong>Afterglow</strong><small>Zayn R. · Mira Kaur</small></span>
+          <span class="track-duration">3:42</span>
+          <button class="track-heart" aria-label="Like Afterglow">♡</button>
+          <span class="more-dots">⋮</span>
+        </div>
+        <div class="track-row" role="button" tabindex="0" data-track="3" data-tags="Energy Punjabi">
+          <span class="album-cover cover-cobalt"><i class="cover-sun"></i><b>HIGHWAY</b></span>
+          <span class="track-info"><strong>Highway Dreams</strong><small>Amar Gill</small></span>
+          <span class="track-duration">3:31</span>
+          <button class="track-heart" aria-label="Like Highway Dreams">♡</button>
+          <span class="more-dots">⋮</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section made-section">
+      <div class="section-heading"><div><span class="eyebrow">ALEX MUSIC EXCLUSIVE</span><h2>Made for your mood</h2></div><button class="text-link" data-tool="mixes">More <span>›</span></button></div>
+      <div class="mood-cards">
+        <button class="mood-card mood-one" data-mood="Golden hour"><span class="mood-art"><i></i><b>GOLDEN<br>HOUR</b></span><strong>Golden hour</strong><small>Soft sounds, open skies</small></button>
+        <button class="mood-card mood-two" data-mood="Late night"><span class="mood-art"><i></i><b>AFTER<br>HOURS</b></span><strong>After hours</strong><small>One more song, then sleep</small></button>
+        <button class="mood-card mood-three" data-mood="Road trip"><span class="mood-art"><i></i><b>ROAD<br>NOTES</b></span><strong>Road notes</strong><small>Windows down, volume up</small></button>
+      </div>
+    </section>
+
+    <section class="content-section local-section">
+      <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Saved for later</h2></div><button class="text-link" data-tool="saved">See all <span>›</span></button></div>
+      <div class="saved-strip"><span class="saved-icon">♡</span><span><strong>Your liked songs</strong><small>14 tracks · updated today</small></span><button aria-label="Play liked songs" class="tiny-play">▶</button></div>
+    </section>
+    <div class="bottom-spacer"></div>
+
+    <section class="mini-player" aria-label="Now playing" id="miniPlayer">
+      <button class="mini-art cover-amber" id="miniCover" aria-label="Open current song artwork"><b>AM</b><span class="equalizer"><i></i><i></i><i></i><i></i></span></button>
+      <div class="mini-track"><strong id="miniTitle">Midnight Drive</strong><small id="miniArtist">Ayaan S. · Noor K.</small></div>
+      <button class="mini-like" id="miniLike" aria-label="Like current track">♡</button>
+      <button class="mini-play" id="miniPlay" aria-label="Pause"><span class="pause-bars"><i></i><i></i></span></button>
+      <button class="mini-next" id="miniNext" aria-label="Next track">▶|</button>
+      <div class="player-progress"><span id="progressFill"></span></div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item current" data-page="Home"><span class="nav-home">⌂</span><b>Home</b></button>
+      <button class="nav-item" data-page="Discover"><span class="nav-compass">◉</span><b>Discover</b></button>
+      <button class="nav-item" data-page="Library"><span class="nav-library">▤</span><b>Library</b></button>
+      <button class="nav-item" data-page="Activity"><span class="nav-wave">≋</span><b>Activity</b></button>
+      <button class="nav-item" data-page="Devices"><span class="nav-headphones" aria-hidden="true"></span><b>Devices</b></button>
+    </nav>
+  </main>
+
+  <section class="search-sheet" id="searchSheet" aria-hidden="true">
+    <div class="sheet-header"><button class="sheet-back" id="searchClose" aria-label="Close search">‹</button><label><span>⌕</span><input type="search" id="searchInput" placeholder="Songs, artists, moods" /></label></div>
+    <div class="search-results" id="searchResults"><p>Try a song, artist, or a feeling.</p></div>
+  </section>
+  <section class="spotify-setup-overlay" id="spotifySetup" aria-hidden="true">
+    <div class="spotify-setup-card" role="dialog" aria-modal="true" aria-labelledby="spotifySetupTitle">
+      <button class="setup-close" id="spotifySetupClose" aria-label="Close Spotify setup">×</button>
+      <span class="setup-kicker">ALEX MUSIC · CATALOG CONNECT</span>
+      <h2 id="spotifySetupTitle">Bring Spotify along.</h2>
+      <p>Connect your Spotify account to search its catalog. Spotify streams stay on Spotify; tracks are never copied into this app.</p>
+      <label class="client-id-label" for="spotifyClientId">Spotify Client ID</label>
+      <input id="spotifyClientId" class="client-id-input" type="text" autocomplete="off" placeholder="Paste your Client ID" />
+      <div class="redirect-help"><span>Register this exact redirect URI in your Spotify app:</span><code id="redirectUri"></code><button id="copyRedirect" type="button">Copy</button></div>
+      <a class="developer-link" href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Create a Spotify developer app ↗</a>
+      <button class="connect-spotify-button" id="saveAndConnect">Save ID &amp; connect Spotify</button>
+      <button class="disconnect-spotify-button" id="disconnectSpotify" hidden>Disconnect Spotify</button>
+      <p class="setup-footnote" id="spotifySetupStatus">Uses Spotify OAuth PKCE. Your client ID and token stay in this browser.</p>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
