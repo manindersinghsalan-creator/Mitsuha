@@ -1,0 +1,8 @@
+{
+  "appId": "com.mitsuha.ember",
+  "appName": "Alex Music",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
